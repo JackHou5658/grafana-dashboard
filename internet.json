@@ -1,0 +1,1749 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": 147,
+  "links": [],
+  "panels": [
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 100,
+      "panels": [],
+      "title": "網路總覽 (Network Overview)",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cei59yrxqkgsgf"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "Bps"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 1
+      },
+      "id": 2,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "table",
+          "placement": "right",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "11.6.0+security-01",
+      "targets": [
+        {
+          "alias": "$tag_interface Received",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cei59yrxqkgsgf"
+          },
+          "measurement": "net",
+          "query": "SELECT non_negative_derivative(last(\"bytes_recv\"), 1s) FROM \"net\" WHERE (\"host\" = '$host' AND \"interface\" =~ /^$interface$/) AND $timeFilter GROUP BY time($__interval), \"interface\"",
+          "rawQuery": true,
+          "refId": "A"
+        },
+        {
+          "alias": "$tag_interface Sent",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cei59yrxqkgsgf"
+          },
+          "measurement": "net",
+          "query": "SELECT non_negative_derivative(last(\"bytes_sent\"), 1s) FROM \"net\" WHERE (\"host\" = '$host' AND \"interface\" =~ /^$interface$/) AND $timeFilter GROUP BY time($__interval), \"interface\"",
+          "rawQuery": true,
+          "refId": "B"
+        }
+      ],
+      "title": "總流量 (Total Traffic)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cei59yrxqkgsgf"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": ""
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 12,
+        "y": 1
+      },
+      "id": 4,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "11.6.0+security-01",
+      "targets": [
+        {
+          "alias": "Established",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cei59yrxqkgsgf"
+          },
+          "measurement": "win_tcp",
+          "query": "SELECT last(\"640\") FROM \"win_tcp\" WHERE (\"host\" = '$host') AND $timeFilter",
+          "rawQuery": true,
+          "refId": "A"
+        }
+      ],
+      "title": "TCP 連線數 (TCP Connections)",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cei59yrxqkgsgf"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": ""
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 18,
+        "y": 1
+      },
+      "id": 6,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "11.6.0+security-01",
+      "targets": [
+        {
+          "alias": "Reset",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cei59yrxqkgsgf"
+          },
+          "measurement": "win_tcp",
+          "query": "SELECT non_negative_derivative(last(\"644\")) FROM \"win_tcp\" WHERE (\"host\" = '$host') AND $timeFilter GROUP BY time($__interval)",
+          "rawQuery": true,
+          "refId": "A"
+        }
+      ],
+      "title": "TCP 重設連線數 (Resets)",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cei59yrxqkgsgf"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 12,
+        "y": 5
+      },
+      "id": 8,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "11.6.0+security-01",
+      "targets": [
+        {
+          "alias": "Errors In",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cei59yrxqkgsgf"
+          },
+          "measurement": "net",
+          "query": "SELECT sum(\"err_in\") FROM \"net\" WHERE (\"host\" = '$host' AND \"interface\" =~ /^$interface$/) AND $timeFilter",
+          "rawQuery": true,
+          "refId": "A"
+        }
+      ],
+      "title": "總接收錯誤 (Total Errors In)",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cei59yrxqkgsgf"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 18,
+        "y": 5
+      },
+      "id": 10,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "11.6.0+security-01",
+      "targets": [
+        {
+          "alias": "Errors Out",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cei59yrxqkgsgf"
+          },
+          "measurement": "net",
+          "query": "SELECT sum(\"err_out\") FROM \"net\" WHERE (\"host\" = '$host' AND \"interface\" =~ /^$interface$/) AND $timeFilter",
+          "rawQuery": true,
+          "refId": "A"
+        }
+      ],
+      "title": "總傳送錯誤 (Total Errors Out)",
+      "type": "stat"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 9
+      },
+      "id": 101,
+      "panels": [],
+      "title": "流量分析 (Traffic Analysis)",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cei59yrxqkgsgf"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "Bps"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 10
+      },
+      "id": 12,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "table",
+          "placement": "right",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "11.6.0+security-01",
+      "targets": [
+        {
+          "alias": "$tag_interface Received",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cei59yrxqkgsgf"
+          },
+          "measurement": "net",
+          "query": "SELECT non_negative_derivative(last(\"bytes_recv\"), 1s) FROM \"net\" WHERE (\"host\" = '$host' AND \"interface\" =~ /^$interface$/) AND $timeFilter GROUP BY time($__interval), \"interface\"",
+          "rawQuery": true,
+          "refId": "A"
+        },
+        {
+          "alias": "$tag_interface Sent",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cei59yrxqkgsgf"
+          },
+          "measurement": "net",
+          "query": "SELECT non_negative_derivative(last(\"bytes_sent\"), 1s) FROM \"net\" WHERE (\"host\" = '$host' AND \"interface\" =~ /^$interface$/) AND $timeFilter GROUP BY time($__interval), \"interface\"",
+          "rawQuery": true,
+          "refId": "B"
+        }
+      ],
+      "title": "流量 (Bytes/sec) - Telegraf",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cei59yrxqkgsgf"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "decmbytes"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 10
+      },
+      "id": 14,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "table",
+          "placement": "right",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "11.6.0+security-01",
+      "targets": [
+        {
+          "alias": "$tag_instance Received",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cei59yrxqkgsgf"
+          },
+          "measurement": "win_net",
+          "query": "SELECT NON_NEGATIVE_DERIVATIVE(mean(\"520\"), 1s) FROM \"win_net\" WHERE (\"host\" = '$host' AND \"instance\" =~ /^$interface$/) AND $timeFilter GROUP BY time($__interval), \"instance\"",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "time_series"
+        },
+        {
+          "alias": "$tag_instance Sent",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cei59yrxqkgsgf"
+          },
+          "measurement": "win_net",
+          "query": "SELECT NON_NEGATIVE_DERIVATIVE(mean(\"522\"), 1s) FROM \"win_net\" WHERE (\"host\" = '$host' AND \"instance\" =~ /^$interface$/) AND $timeFilter GROUP BY time($__interval), \"instance\"",
+          "rawQuery": true,
+          "refId": "B",
+          "resultFormat": "time_series"
+        }
+      ],
+      "title": "流量 (Bytes/sec) - Windows",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cei59yrxqkgsgf"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "pps"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 18
+      },
+      "id": 16,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "table",
+          "placement": "right",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "11.6.0+security-01",
+      "targets": [
+        {
+          "alias": "$tag_interface Received",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cei59yrxqkgsgf"
+          },
+          "measurement": "net",
+          "query": "SELECT non_negative_derivative(last(\"packets_recv\"), 1s) FROM \"net\" WHERE (\"host\" = '$host' AND \"interface\" =~ /^$interface$/) AND $timeFilter GROUP BY time($__interval), \"interface\"",
+          "rawQuery": true,
+          "refId": "A"
+        },
+        {
+          "alias": "$tag_interface Sent",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cei59yrxqkgsgf"
+          },
+          "measurement": "net",
+          "query": "SELECT non_negative_derivative(last(\"packets_sent\"), 1s) FROM \"net\" WHERE (\"host\" = '$host' AND \"interface\" =~ /^$interface$/) AND $timeFilter GROUP BY time($__interval), \"interface\"",
+          "rawQuery": true,
+          "refId": "B"
+        }
+      ],
+      "title": "封包速率 (Packets/sec) - Telegraf",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cei59yrxqkgsgf"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "pps"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 18
+      },
+      "id": 18,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "table",
+          "placement": "right",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "11.6.0+security-01",
+      "targets": [
+        {
+          "alias": "$tag_instance Received",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cei59yrxqkgsgf"
+          },
+          "measurement": "win_net",
+          "query": "SELECT last(\"532\") FROM \"win_net\" WHERE (\"host\" = '$host' AND \"instance\" =~ /^$interface$/) AND $timeFilter GROUP BY time($__interval), \"instance\"",
+          "rawQuery": true,
+          "refId": "A"
+        },
+        {
+          "alias": "$tag_instance Sent",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cei59yrxqkgsgf"
+          },
+          "measurement": "win_net",
+          "query": "SELECT last(\"534\") FROM \"win_net\" WHERE (\"host\" = '$host' AND \"instance\" =~ /^$interface$/) AND $timeFilter GROUP BY time($__interval), \"instance\"",
+          "rawQuery": true,
+          "refId": "B"
+        }
+      ],
+      "title": "封包速率 (Packets/sec) - Windows",
+      "type": "timeseries"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 26
+      },
+      "id": 102,
+      "panels": [],
+      "title": "錯誤與丟棄 (Errors & Discards)",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cei59yrxqkgsgf"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 27
+      },
+      "id": 20,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "table",
+          "placement": "right",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "11.6.0+security-01",
+      "targets": [
+        {
+          "alias": "$tag_interface Errors",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cei59yrxqkgsgf"
+          },
+          "measurement": "net",
+          "query": "SELECT non_negative_derivative(last(\"err_in\")) FROM \"net\" WHERE (\"host\" = '$host' AND \"interface\" =~ /^$interface$/) AND $timeFilter GROUP BY time($__interval), \"interface\"",
+          "rawQuery": true,
+          "refId": "A"
+        },
+        {
+          "alias": "$tag_interface Discards",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cei59yrxqkgsgf"
+          },
+          "measurement": "net",
+          "query": "SELECT non_negative_derivative(last(\"drop_in\")) FROM \"net\" WHERE (\"host\" = '$host' AND \"interface\" =~ /^$interface$/) AND $timeFilter GROUP BY time($__interval), \"interface\"",
+          "rawQuery": true,
+          "refId": "B"
+        }
+      ],
+      "title": "接收錯誤/丟棄 (Received Errors/Discards)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cei59yrxqkgsgf"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 27
+      },
+      "id": 22,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "table",
+          "placement": "right",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "11.6.0+security-01",
+      "targets": [
+        {
+          "alias": "$tag_interface Errors",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cei59yrxqkgsgf"
+          },
+          "measurement": "net",
+          "query": "SELECT non_negative_derivative(last(\"err_out\")) FROM \"net\" WHERE (\"host\" = '$host' AND \"interface\" =~ /^$interface$/) AND $timeFilter GROUP BY time($__interval), \"interface\"",
+          "rawQuery": true,
+          "refId": "A"
+        },
+        {
+          "alias": "$tag_interface Discards",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cei59yrxqkgsgf"
+          },
+          "measurement": "net",
+          "query": "SELECT non_negative_derivative(last(\"drop_out\")) FROM \"net\" WHERE (\"host\" = '$host' AND \"interface\" =~ /^$interface$/) AND $timeFilter GROUP BY time($__interval), \"interface\"",
+          "rawQuery": true,
+          "refId": "B"
+        }
+      ],
+      "title": "傳送錯誤/丟棄 (Outbound Errors/Discards)",
+      "type": "timeseries"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 35
+      },
+      "id": 103,
+      "panels": [],
+      "title": "TCP 連線狀態 (TCP Connection States)",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cei59yrxqkgsgf"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 80,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "normal"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": ""
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 16,
+        "x": 0,
+        "y": 36
+      },
+      "id": 24,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "table",
+          "placement": "right",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "11.6.0+security-01",
+      "targets": [
+        {
+          "alias": "Established",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cei59yrxqkgsgf"
+          },
+          "measurement": "netstat",
+          "query": "SELECT last(\"tcp_established\") FROM \"netstat\" WHERE (\"host\" = '$host') AND $timeFilter GROUP BY time($__interval)",
+          "rawQuery": true,
+          "refId": "A"
+        },
+        {
+          "alias": "SYN Sent",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cei59yrxqkgsgf"
+          },
+          "measurement": "netstat",
+          "query": "SELECT last(\"tcp_syn_sent\") FROM \"netstat\" WHERE (\"host\" = '$host') AND $timeFilter GROUP BY time($__interval)",
+          "rawQuery": true,
+          "refId": "B"
+        },
+        {
+          "alias": "SYN Recv",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cei59yrxqkgsgf"
+          },
+          "measurement": "netstat",
+          "query": "SELECT last(\"tcp_syn_recv\") FROM \"netstat\" WHERE (\"host\" = '$host') AND $timeFilter GROUP BY time($__interval)",
+          "rawQuery": true,
+          "refId": "C"
+        },
+        {
+          "alias": "FIN Wait 1",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cei59yrxqkgsgf"
+          },
+          "measurement": "netstat",
+          "query": "SELECT last(\"tcp_fin_wait1\") FROM \"netstat\" WHERE (\"host\" = '$host') AND $timeFilter GROUP BY time($__interval)",
+          "rawQuery": true,
+          "refId": "D"
+        },
+        {
+          "alias": "FIN Wait 2",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cei59yrxqkgsgf"
+          },
+          "measurement": "netstat",
+          "query": "SELECT last(\"tcp_fin_wait2\") FROM \"netstat\" WHERE (\"host\" = '$host') AND $timeFilter GROUP BY time($__interval)",
+          "rawQuery": true,
+          "refId": "E"
+        },
+        {
+          "alias": "Time Wait",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cei59yrxqkgsgf"
+          },
+          "measurement": "netstat",
+          "query": "SELECT last(\"tcp_time_wait\") FROM \"netstat\" WHERE (\"host\" = '$host') AND $timeFilter GROUP BY time($__interval)",
+          "rawQuery": true,
+          "refId": "F"
+        },
+        {
+          "alias": "Close",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cei59yrxqkgsgf"
+          },
+          "measurement": "netstat",
+          "query": "SELECT last(\"tcp_close\") FROM \"netstat\" WHERE (\"host\" = '$host') AND $timeFilter GROUP BY time($__interval)",
+          "rawQuery": true,
+          "refId": "G"
+        },
+        {
+          "alias": "Close Wait",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cei59yrxqkgsgf"
+          },
+          "measurement": "netstat",
+          "query": "SELECT last(\"tcp_close_wait\") FROM \"netstat\" WHERE (\"host\" = '$host') AND $timeFilter GROUP BY time($__interval)",
+          "rawQuery": true,
+          "refId": "H"
+        },
+        {
+          "alias": "Last ACK",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cei59yrxqkgsgf"
+          },
+          "measurement": "netstat",
+          "query": "SELECT last(\"tcp_last_ack\") FROM \"netstat\" WHERE (\"host\" = '$host') AND $timeFilter GROUP BY time($__interval)",
+          "rawQuery": true,
+          "refId": "I"
+        },
+        {
+          "alias": "Listen",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cei59yrxqkgsgf"
+          },
+          "measurement": "netstat",
+          "query": "SELECT last(\"tcp_listen\") FROM \"netstat\" WHERE (\"host\" = '$host') AND $timeFilter GROUP BY time($__interval)",
+          "rawQuery": true,
+          "refId": "J"
+        },
+        {
+          "alias": "Closing",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cei59yrxqkgsgf"
+          },
+          "measurement": "netstat",
+          "query": "SELECT last(\"tcp_closing\") FROM \"netstat\" WHERE (\"host\" = '$host') AND $timeFilter GROUP BY time($__interval)",
+          "rawQuery": true,
+          "refId": "K"
+        }
+      ],
+      "title": "TCP 連線狀態",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cei59yrxqkgsgf"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": ""
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 8,
+        "x": 16,
+        "y": 36
+      },
+      "id": 26,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "showHeader": true
+      },
+      "pluginVersion": "11.6.0+security-01",
+      "targets": [
+        {
+          "alias": "Established",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cei59yrxqkgsgf"
+          },
+          "measurement": "netstat",
+          "query": "SELECT last(\"tcp_established\") FROM \"netstat\" WHERE (\"host\" = '$host') AND $timeFilter",
+          "rawQuery": true,
+          "refId": "A"
+        },
+        {
+          "alias": "Listen",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cei59yrxqkgsgf"
+          },
+          "measurement": "netstat",
+          "query": "SELECT last(\"tcp_listen\") FROM \"netstat\" WHERE (\"host\" = '$host') AND $timeFilter",
+          "rawQuery": true,
+          "refId": "B"
+        },
+        {
+          "alias": "Time Wait",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cei59yrxqkgsgf"
+          },
+          "measurement": "netstat",
+          "query": "SELECT last(\"tcp_time_wait\") FROM \"netstat\" WHERE (\"host\" = '$host') AND $timeFilter",
+          "rawQuery": true,
+          "refId": "C"
+        },
+        {
+          "alias": "Close Wait",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cei59yrxqkgsgf"
+          },
+          "measurement": "netstat",
+          "query": "SELECT last(\"tcp_close_wait\") FROM \"netstat\" WHERE (\"host\" = '$host') AND $timeFilter",
+          "rawQuery": true,
+          "refId": "D"
+        }
+      ],
+      "title": "TCP 連線狀態 (表格)",
+      "transformations": [
+        {
+          "id": "merge"
+        },
+        {
+          "id": "seriesToRows"
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 45
+      },
+      "id": 104,
+      "panels": [],
+      "title": "系統程序資源佔用 (Top Process Consumers)",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cei59yrxqkgsgf"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "mode": "gradient",
+              "type": "gauge"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 8,
+        "x": 0,
+        "y": 46
+      },
+      "id": 28,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "CPU %"
+          }
+        ]
+      },
+      "pluginVersion": "11.6.0+security-01",
+      "targets": [
+        {
+          "alias": "CPU %",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cei59yrxqkgsgf"
+          },
+          "measurement": "win_proc",
+          "query": "SELECT last(\"6\") FROM \"win_proc\" WHERE (\"host\" = '$host' AND \"instance\" != '_Total' AND \"instance\" != 'Idle') AND $timeFilter GROUP BY \"instance\"",
+          "rawQuery": true,
+          "refId": "A"
+        }
+      ],
+      "title": "CPU 使用率最高的程序 Top 5",
+      "transformations": [
+        {
+          "id": "seriesToRows"
+        },
+        {
+          "id": "limit",
+          "options": {
+            "limit": 5
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cei59yrxqkgsgf"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "mode": "gradient",
+              "type": "gauge"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "bytes"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 8,
+        "x": 8,
+        "y": 46
+      },
+      "id": 30,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Memory (Working Set)"
+          }
+        ]
+      },
+      "pluginVersion": "11.6.0+security-01",
+      "targets": [
+        {
+          "alias": "Memory (Working Set)",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cei59yrxqkgsgf"
+          },
+          "measurement": "win_proc",
+          "query": "SELECT last(\"186\") FROM \"win_proc\" WHERE (\"host\" = '$host' AND \"instance\" != '_Total' AND \"instance\" != 'Idle') AND $timeFilter GROUP BY \"instance\"",
+          "rawQuery": true,
+          "refId": "A"
+        }
+      ],
+      "title": "記憶體使用量最高的程序 Top 5",
+      "transformations": [
+        {
+          "id": "seriesToRows"
+        },
+        {
+          "id": "limit",
+          "options": {
+            "limit": 5
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "cei59yrxqkgsgf"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "mode": "gradient",
+              "type": "gauge"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": ""
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 8,
+        "x": 16,
+        "y": 46
+      },
+      "id": 32,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Handle Count"
+          }
+        ]
+      },
+      "pluginVersion": "11.6.0+security-01",
+      "targets": [
+        {
+          "alias": "Handle Count",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "cei59yrxqkgsgf"
+          },
+          "measurement": "win_proc",
+          "query": "SELECT last(\"952\") FROM \"win_proc\" WHERE (\"host\" = '$host' AND \"instance\" != '_Total' AND \"instance\" != 'Idle') AND $timeFilter GROUP BY \"instance\"",
+          "rawQuery": true,
+          "refId": "A"
+        }
+      ],
+      "title": "控制代碼數量最高的程序 Top 5",
+      "transformations": [
+        {
+          "id": "seriesToRows"
+        },
+        {
+          "id": "limit",
+          "options": {
+            "limit": 5
+          }
+        }
+      ],
+      "type": "table"
+    }
+  ],
+  "preload": false,
+  "schemaVersion": 41,
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "current": {
+          "text": "LBD-09-DB",
+          "value": "LBD-09-DB"
+        },
+        "datasource": {
+          "type": "influxdb",
+          "uid": "cei59yrxqkgsgf"
+        },
+        "definition": "SHOW TAG VALUES WITH KEY = \"host\"",
+        "includeAll": false,
+        "name": "host",
+        "options": [],
+        "query": "SHOW TAG VALUES WITH KEY = \"host\"",
+        "refresh": 1,
+        "regex": "",
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "allValue": ".*",
+        "current": {
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "datasource": {
+          "type": "influxdb",
+          "uid": "cei59yrxqkgsgf"
+        },
+        "definition": "SHOW TAG VALUES FROM \"net\" WITH KEY = \"interface\" WHERE \"host\" = '$host'",
+        "includeAll": true,
+        "multi": true,
+        "name": "interface",
+        "options": [],
+        "query": "SHOW TAG VALUES FROM \"net\" WITH KEY = \"interface\" WHERE \"host\" = '$host'",
+        "refresh": 1,
+        "regex": "/^(?!lo|Loopback).*/",
+        "sort": 1,
+        "type": "query"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "internet 檢視頁面",
+  "uid": "jack-internet-check",
+  "version": 6
+}
